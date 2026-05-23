@@ -1,0 +1,188 @@
+{
+  "nav": {
+    "logo": "PEPERUNNER",
+    "links": {
+      "home": "Home",
+      "about": "About",
+      "tokenomics": "Tokenomics",
+      "roadmap": "Roadmap",
+      "howToBuy": "How to Buy",
+      "staking": "Staking"
+    },
+    "buyNow": "Buy Now",
+    "connectWallet": "Connect Wallet"
+  },
+  "hero": {
+    "badge": "PRESALE IS LIVE",
+    "title": {
+      "part1": "PEPE",
+      "part2": "RUNNER"
+    },
+    "subtitle": "Run. Earn. Dominate.",
+    "description": "The ultimate play-to-earn meme coin. Run through Crypto City, collect Dogecoins, compete on the leaderboard, and earn $PEPER tokens.",
+    "stats": {
+      "raised": "USDT Raised",
+      "currentPrice": "Current Price",
+      "nextPrice": "Next Price",
+      "tokensSold": "Tokens Sold",
+      "presaleEnds": "Presale Ends In"
+    }
+  },
+  "presale": {
+    "title": "$PEPER Presale",
+    "buyButton": "BUY NOW",
+    "processing": "Processing...",
+    "selectChain": "Select Chain",
+    "enterAmount": "Enter Amount",
+    "youReceive": "You Receive",
+    "minAmount": "Min: $10",
+    "maxAmount": "Max: $50,000",
+    "stage": "Stage",
+    "of": "of",
+    "raised": "raised",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds"
+  },
+  "features": {
+    "playToEarn": {
+      "title": "Play to Earn",
+      "description": "Run through Crypto City, dodge obstacles, and earn $PEPER tokens with every game session."
+    },
+    "epicRewards": {
+      "title": "Epic Rewards",
+      "description": "Climb the leaderboard and unlock massive token bonuses, NFT drops, and exclusive in-game items."
+    },
+    "communityDriven": {
+      "title": "Community Driven",
+      "description": "Governed by the community through DAO voting. Your voice shapes the future of PepeRunner."
+    },
+    "auditedSecure": {
+      "title": "Audited & Secure",
+      "description": "Smart contracts fully audited by leading security firms. Liquidity locked. Rug-proof by design."
+    }
+  },
+  "about": {
+    "title": "About PepeRunner",
+    "subtitle": "The First Playable Meme Coin Presale",
+    "description": "PepeRunner is an endless runner game set across 3 unique worlds — Crypto City, DeFi Desert, and Moon Base. Dodge bears, collect Dogecoins, and compete globally for the highest score. Every run earns you $PEPER tokens. The more you play, the more you earn.",
+    "playButton": "Play Now",
+    "gamesPlayed": "Games Played",
+    "activePlayers": "Active Players",
+    "highScore": "Highest Score"
+  },
+  "tokenomics": {
+    "title": "Tokenomics",
+    "subtitle": "A fair and transparent token distribution designed for long-term growth",
+    "totalSupply": "Total Supply",
+    "items": {
+      "presale": {
+        "label": "Presale",
+        "percentage": "40%"
+      },
+      "ecosystem": {
+        "label": "Ecosystem & Rewards",
+        "percentage": "20%"
+      },
+      "liquidity": {
+        "label": "Liquidity Pool",
+        "percentage": "15%"
+      },
+      "marketing": {
+        "label": "Marketing",
+        "percentage": "10%"
+      },
+      "team": {
+        "label": "Team & Advisors",
+        "percentage": "10%"
+      },
+      "community": {
+        "label": "Community Airdrops",
+        "percentage": "5%"
+      }
+    }
+  },
+  "staking": {
+    "title": "Stake $PEPER",
+    "subtitle": "Earn passive rewards by staking your $PEPER tokens",
+    "apy": "Estimated APY",
+    "stakeButton": "Stake Now",
+    "unstakeButton": "Unstake",
+    "totalStaked": "Total Staked",
+    "yourStake": "Your Stake",
+    "rewards": "Rewards Earned",
+    "stakingLive": "Staking is Live!"
+  },
+  "roadmap": {
+    "title": "Roadmap",
+    "subtitle": "Our journey from launch to the moon",
+    "phases": {
+      "launch": {
+        "title": "Phase 1 — Launch",
+        "items": ["Website Live", "Token Launch", "Community Kickoff", "Socials Live"]
+      },
+      "grow": {
+        "title": "Phase 2 — Grow",
+        "items": ["Exchange Listings", "Partnerships", "Community Expansion", "Marketing Campaigns"]
+      },
+      "build": {
+        "title": "Phase 3 — Build",
+        "items": ["Game Development", "NFT Collection", "Staking & Rewards", "DAO Governance"]
+      },
+      "moon": {
+        "title": "Phase 4 — Moon",
+        "items": ["P2E Multiplayer", "Metaverse Expansion", "CEX Listings", "To The Moon!"]
+      }
+    }
+  },
+  "howToBuy": {
+    "title": "How to Buy",
+    "subtitle": "4 Easy Steps to Join the $PEPER Presale",
+    "steps": {
+      "connectWallet": {
+        "title": "Connect Your Wallet",
+        "description": "Connect MetaMask, Trust Wallet, or any WalletConnect-compatible wallet to get started."
+      },
+      "selectChain": {
+        "title": "Select Your Chain",
+        "description": "Choose between Ethereum, BNB Chain, or Solana to make your purchase."
+      },
+      "enterAmount": {
+        "title": "Enter Amount",
+        "description": "Enter how much USDT or native currency you want to spend. Minimum $10, maximum $50,000."
+      },
+      "confirmPlay": {
+        "title": "Confirm & Play",
+        "description": "Confirm the transaction in your wallet, receive $PEPER tokens, and start playing immediately."
+      }
+    }
+  },
+  "referral": {
+    "title": "Referral Program",
+    "subtitle": "Earn 10% USDT on every referred purchase",
+    "yourLink": "Your Referral Link",
+    "copied": "Copied!",
+    "totalEarned": "Total Earned",
+    "totalReferred": "Friends Referred",
+    "pendingPayout": "Pending Payout",
+    "claimButton": "Claim USDT"
+  },
+  "community": {
+    "title": "Join the Movement",
+    "subtitle": "25,000+ Runners and counting",
+    "telegram": "Telegram",
+    "twitter": "Twitter/X",
+    "discord": "Discord"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "disclaimer": "Risk Disclaimer: Cryptocurrency investments carry high risk. The value of $PEPER tokens can fluctuate significantly. Only invest what you can afford to lose. This is not financial advice. Always do your own research (DYOR) before investing in any cryptocurrency project.",
+    "links": {
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "whitepaper": "Whitepaper",
+      "audit": "Audit Report"
+    }
+  }
+}

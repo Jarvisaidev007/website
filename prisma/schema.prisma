@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Purchase {
+  id            String   @id @default(cuid())
+  walletAddress String
+  chain         String
+  amountUSD     Float
+  tokenAmount   Float
+  pricePerToken Float
+  txHash        String   @unique
+  stage         Int
+  referralCode  String?
+  createdAt     DateTime @default(now())
+
+  @@index([walletAddress])
+  @@index([chain])
+  @@index([txHash])
+}
+
+model Referral {
+  id              String   @id @default(cuid())
+  referrerAddress String
+  referredAddress String
+  purchaseId      String
+  commissionUSDT  Float
+  paid            Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  @@index([referrerAddress])
+}
+
+model StakingPosition {
+  id             String    @id @default(cuid())
+  walletAddress  String
+  amount         Float
+  stakedAt       DateTime  @default(now())
+  unstakedAt     DateTime?
+  claimedRewards Float     @default(0)
+  active         Boolean   @default(true)
+
+  @@index([walletAddress])
+}
+
+model PresaleStage {
+  id           String    @id @default(cuid())
+  number       Int       @unique
+  pricePerToken Float
+  startDate    DateTime
+  endDate      DateTime?
+  totalRaised  Float     @default(0)
+  active       Boolean   @default(false)
+}
+
+model AdminLog {
+  id           String   @id @default(cuid())
+  action       String
+  adminAddress String?
+  data         String?
+  createdAt    DateTime @default(now())
+}

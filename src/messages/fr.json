@@ -1,0 +1,188 @@
+{
+  "nav": {
+    "logo": "PEPERUNNER",
+    "links": {
+      "home": "Accueil",
+      "about": "A propos",
+      "tokenomics": "Tokenomics",
+      "roadmap": "Feuille de route",
+      "howToBuy": "Comment acheter",
+      "staking": "Staking"
+    },
+    "buyNow": "Acheter",
+    "connectWallet": "Connecter le wallet"
+  },
+  "hero": {
+    "badge": "LA PREVENTE EST EN COURS",
+    "title": {
+      "part1": "PEPE",
+      "part2": "RUNNER"
+    },
+    "subtitle": "Cours. Gagne. Domine.",
+    "description": "Le meme coin play-to-earn ultime. Cours dans Crypto City, collecte des Dogecoins, grimpe au classement et gagne des tokens $PEPER.",
+    "stats": {
+      "raised": "USDT Leves",
+      "currentPrice": "Prix actuel",
+      "nextPrice": "Prochain prix",
+      "tokensSold": "Tokens vendus",
+      "presaleEnds": "Fin de la prevente dans"
+    }
+  },
+  "presale": {
+    "title": "Prevente $PEPER",
+    "buyButton": "ACHETER",
+    "processing": "Traitement en cours...",
+    "selectChain": "Choisir le reseau",
+    "enterAmount": "Entrer le montant",
+    "youReceive": "Vous recevez",
+    "minAmount": "Min : 10 $",
+    "maxAmount": "Max : 50 000 $",
+    "stage": "Etape",
+    "of": "sur",
+    "raised": "leves",
+    "days": "Jours",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "seconds": "Secondes"
+  },
+  "features": {
+    "playToEarn": {
+      "title": "Play to Earn",
+      "description": "Cours dans Crypto City, esquive les obstacles et gagne des tokens $PEPER a chaque session de jeu."
+    },
+    "epicRewards": {
+      "title": "Recompenses epiques",
+      "description": "Grimpe au classement et debloque des bonus massifs en tokens, des drops NFT et des items in-game exclusifs."
+    },
+    "communityDriven": {
+      "title": "Pilote par la communaute",
+      "description": "Gouverne par la communaute via le vote DAO. Ta voix decide de l'avenir de PepeRunner."
+    },
+    "auditedSecure": {
+      "title": "Audite & Securise",
+      "description": "Smart contracts audites par des firmes de securite de premier plan. Liquidite verrouillee. Anti-rug par design."
+    }
+  },
+  "about": {
+    "title": "A propos de PepeRunner",
+    "subtitle": "La premiere prevente de meme coin jouable",
+    "description": "PepeRunner est un jeu de course infinie a travers 3 mondes uniques — Crypto City, DeFi Desert et Moon Base. Esquive les bears, collecte des Dogecoins et affronte le monde entier pour le meilleur score. Chaque run te rapporte des tokens $PEPER. Plus tu joues, plus tu gagnes.",
+    "playButton": "Jouer maintenant",
+    "gamesPlayed": "Parties jouees",
+    "activePlayers": "Joueurs actifs",
+    "highScore": "Meilleur score"
+  },
+  "tokenomics": {
+    "title": "Tokenomics",
+    "subtitle": "Une distribution equitable et transparente concue pour une croissance long terme",
+    "totalSupply": "Supply totale",
+    "items": {
+      "presale": {
+        "label": "Prevente",
+        "percentage": "40 %"
+      },
+      "ecosystem": {
+        "label": "Ecosysteme & Recompenses",
+        "percentage": "20 %"
+      },
+      "liquidity": {
+        "label": "Pool de liquidite",
+        "percentage": "15 %"
+      },
+      "marketing": {
+        "label": "Marketing",
+        "percentage": "10 %"
+      },
+      "team": {
+        "label": "Equipe & Conseillers",
+        "percentage": "10 %"
+      },
+      "community": {
+        "label": "Airdrops communautaires",
+        "percentage": "5 %"
+      }
+    }
+  },
+  "staking": {
+    "title": "Staker $PEPER",
+    "subtitle": "Gagne des recompenses passives en stakant tes tokens $PEPER",
+    "apy": "APY estime",
+    "stakeButton": "Staker maintenant",
+    "unstakeButton": "Unstake",
+    "totalStaked": "Total stake",
+    "yourStake": "Ton stake",
+    "rewards": "Recompenses gagnees",
+    "stakingLive": "Le staking est live !"
+  },
+  "roadmap": {
+    "title": "Feuille de route",
+    "subtitle": "Notre parcours du lancement jusqu'a la lune",
+    "phases": {
+      "launch": {
+        "title": "Phase 1 — Lancement",
+        "items": ["Site en ligne", "Lancement du token", "Kickoff communautaire", "Reseaux sociaux live"]
+      },
+      "grow": {
+        "title": "Phase 2 — Croissance",
+        "items": ["Listings sur les exchanges", "Partenariats", "Expansion communautaire", "Campagnes marketing"]
+      },
+      "build": {
+        "title": "Phase 3 — Construction",
+        "items": ["Developpement du jeu", "Collection NFT", "Staking & Recompenses", "Gouvernance DAO"]
+      },
+      "moon": {
+        "title": "Phase 4 — To The Moon",
+        "items": ["P2E Multijoueur", "Expansion Metaverse", "Listings CEX", "To The Moon !"]
+      }
+    }
+  },
+  "howToBuy": {
+    "title": "Comment acheter",
+    "subtitle": "4 etapes simples pour rejoindre la prevente $PEPER",
+    "steps": {
+      "connectWallet": {
+        "title": "Connecte ton wallet",
+        "description": "Connecte MetaMask, Trust Wallet ou tout wallet compatible WalletConnect pour commencer."
+      },
+      "selectChain": {
+        "title": "Choisis ton reseau",
+        "description": "Choisis entre Ethereum, BNB Chain ou Solana pour effectuer ton achat."
+      },
+      "enterAmount": {
+        "title": "Entre le montant",
+        "description": "Entre le montant en USDT ou en monnaie native que tu veux depenser. Minimum 10 $, maximum 50 000 $."
+      },
+      "confirmPlay": {
+        "title": "Confirme & Joue",
+        "description": "Confirme la transaction dans ton wallet, recois tes tokens $PEPER et commence a jouer immediatement."
+      }
+    }
+  },
+  "referral": {
+    "title": "Programme de parrainage",
+    "subtitle": "Gagne 10 % en USDT sur chaque achat parraine",
+    "yourLink": "Ton lien de parrainage",
+    "copied": "Copie !",
+    "totalEarned": "Total gagne",
+    "totalReferred": "Amis parraines",
+    "pendingPayout": "Paiement en attente",
+    "claimButton": "Reclamer les USDT"
+  },
+  "community": {
+    "title": "Rejoins le mouvement",
+    "subtitle": "Plus de 25 000 Runners et ca continue",
+    "telegram": "Telegram",
+    "twitter": "Twitter/X",
+    "discord": "Discord"
+  },
+  "footer": {
+    "rights": "Tous droits reserves.",
+    "disclaimer": "Avertissement : Les investissements en cryptomonnaies comportent des risques eleves. La valeur des tokens $PEPER peut fluctuer considerablement. N'investissez que ce que vous pouvez vous permettre de perdre. Ceci ne constitue pas un conseil financier. Faites toujours vos propres recherches (DYOR) avant d'investir dans un projet crypto.",
+    "links": {
+      "terms": "Conditions d'utilisation",
+      "privacy": "Politique de confidentialite",
+      "whitepaper": "Whitepaper",
+      "audit": "Rapport d'audit"
+    }
+  }
+}
