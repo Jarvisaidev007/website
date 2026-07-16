@@ -4,6 +4,22 @@ export const PRESALE_STAGES = [
   { stage: 3, price: 0.00008, tokenAllocation: 1_000_000_000, raised: 0 },
 ] as const;
 
+// Single source of truth for the live presale state shown across the hero
+// swap panel and the standalone presale widget. Mock figures until contracts
+// are deployed — kept here so both surfaces stay in sync.
+export const PRESALE = {
+  stage: 1,
+  totalStages: 3,
+  raised: 2_450_000,
+  target: 3_000_000,
+  currentPrice: 0.000125,
+  nextPrice: 0.000145,
+  listingPrice: 0.0002,
+  tokensSold: 19_600_000_000,
+  // Next price increase / current stage end.
+  endDate: "2026-07-18T12:00:00.000Z",
+} as const;
+
 export const TOKEN_INFO = {
   name: "PepeRunner",
   symbol: "PEPER",

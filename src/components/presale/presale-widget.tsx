@@ -6,17 +6,18 @@ import { cn, formatToken, calculateTokenAmount } from "@/lib/utils";
 import { PresaleProgress } from "@/components/ui/progress-bar";
 import { CountdownTimer } from "@/components/ui/countdown";
 import { RecentPurchases } from "@/components/presale/recent-purchases";
+import { PRESALE } from "@/lib/constants";
 
 type ChainKey = "eth" | "bsc" | "sol";
 
-const PRESALE_END = "2026-06-03T12:00:00.000Z";
+const PRESALE_END = PRESALE.endDate;
 
 const MOCK = {
-  raised: 2_450_000,
-  target: 3_000_000,
-  currentPrice: 0.000125,
-  nextPrice: 0.000145,
-  tokensSold: 19_600_000_000,
+  raised: PRESALE.raised,
+  target: PRESALE.target,
+  currentPrice: PRESALE.currentPrice,
+  nextPrice: PRESALE.nextPrice,
+  tokensSold: PRESALE.tokensSold,
 } as const;
 
 const CHAINS: { key: ChainKey; label: string }[] = [
@@ -79,7 +80,7 @@ export function PresaleWidget() {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/[0.04] bg-base p-1.5">
+        <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-white/[0.04] bg-surface-base p-1.5">
           {CHAINS.map(({ key, label }) => (
             <button
               key={key}

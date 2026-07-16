@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "vertical-crypto-city-gameplay",
+    "frame": "site/public/images/generated/vertical-crypto-city-frame.png",
+    "video": "site/public/videos/vertical-crypto-city-gameplay.mp4",
+    "frame_url": "https://v3b.fal.media/files/b/0a9d807d/QHcauT6o9AzsSPFzUxy-m_6669fTmH.png",
+    "video_url": "https://v3b.fal.media/files/b/0a9d80a1/QUt3hrGKnwK2U2ZJl7Fwa_video.mp4"
+  },
+  {
+    "slug": "vertical-doge-desert-gameplay",
+    "frame": "site/public/images/generated/vertical-doge-desert-frame.png",
+    "video": "site/public/videos/vertical-doge-desert-gameplay.mp4",
+    "frame_url": "https://v3b.fal.media/files/b/0a9d80a7/YnILVc9JnmPhCOGs1Npf9_CyvDLN9K.png",
+    "video_url": "https://v3b.fal.media/files/b/0a9d80c2/QAh3_NdiqaU77_7ldwcg7_video.mp4"
+  },
+  {
+    "slug": "vertical-moonbase-gameplay",
+    "frame": "site/public/images/generated/vertical-moonbase-frame.png",
+    "video": "site/public/videos/vertical-moonbase-gameplay.mp4",
+    "frame_url": "https://v3b.fal.media/files/b/0a9d80c3/k0dXvKsXR00nyzzNm149e_zvQQxGhw.png",
+    "video_url": "https://v3b.fal.media/files/b/0a9d80e2/nZpBwEYDDyS3dWmwLNBNS_video.mp4"
+  }
+]

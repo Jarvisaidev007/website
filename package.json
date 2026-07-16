@@ -1,14 +1,23 @@
 {
-  "name": "site",
+  "name": "website",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "generate:hero-video": "node scripts/generate-hero-seedance.mjs",
+    "generate:hero-video:hd-loop": "node scripts/generate-hero-seedance-hd-loop.mjs",
+    "generate:hero-video:loop": "node scripts/generate-hero-seedance-loop.mjs",
+    "generate:hero-video:matte-loop": "node scripts/generate-hero-seedance-matte-loop.mjs",
+    "generate:hero-video:plain-wardrobe": "node scripts/generate-hero-seedance-plain-wardrobe.mjs",
+    "generate:hero-video:stable": "node scripts/generate-hero-seedance-stable-loop.mjs",
+    "generate:hero-video:sprint": "node scripts/generate-hero-seedance-sprint-loop.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "generate:ui-assets": "node scripts/generate-ui-assets-fal.mjs"
   },
   "dependencies": {
+    "@number-flow/react": "^0.6.1",
     "@prisma/adapter-better-sqlite3": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@rainbow-me/rainbowkit": "^2.2.11",
@@ -24,10 +33,12 @@
     "lucide-react": "^1.16.0",
     "next": "16.2.6",
     "next-intl": "^4.12.0",
+    "phaser": "^4.2.0",
     "prisma": "^7.8.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "tailwind-merge": "^3.6.0",
+    "three": "^0.184.0",
     "viem": "^2.50.4",
     "wagmi": "^3.6.15"
   },
@@ -36,6 +47,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.184.1",
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "tailwindcss": "^4",

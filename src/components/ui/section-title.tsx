@@ -16,11 +16,11 @@ export function SectionTitle({
   return (
     <div className={cn("mx-auto flex max-w-3xl flex-col items-center gap-5 text-center", className)}>
       {badge && (
-        <span className="inline-flex rounded-full border border-pepe/30 bg-pepe/10 px-4 py-2 font-grotesk text-xs font-black uppercase tracking-[0.22em] text-pepe">
+        <span className="block font-grotesk text-xs font-bold uppercase tracking-[0.22em] text-pepe">
           {badge}
         </span>
       )}
-      <h2 className="font-grotesk text-4xl font-black leading-[1.05] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+      <h2 className="font-grotesk text-3xl font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.75rem]">
         {title}
       </h2>
       {subtitle && (

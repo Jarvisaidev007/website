@@ -52,7 +52,10 @@ export function CountdownTimer({ targetDate, className }: CountdownTimerProps) {
     <div className={cn("grid grid-cols-4 gap-2", className)}>
       {units.map(({ key, label }) => (
         <div key={key} className="rounded-2xl border border-pepe/20 bg-pepe/[0.055] px-2 py-3 text-center shadow-[inset_0_0_22px_rgba(76,175,80,0.04)]">
-          <div className="font-mono text-2xl font-black leading-none text-white sm:text-3xl">
+          <div
+            className="font-mono text-2xl font-black leading-none text-white sm:text-3xl"
+            suppressHydrationWarning
+          >
             {pad(timeLeft[key])}
           </div>
           <span className="mt-2 block font-grotesk text-[9px] uppercase tracking-[0.18em] text-slate-500">

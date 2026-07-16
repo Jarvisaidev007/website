@@ -1,177 +1,228 @@
 import Image from "next/image";
-import {
-  ArrowRight,
-  Ban,
-  Check,
-  Circle,
-  Clock,
-  Coins,
-  Gamepad2,
-  KeyRound,
-  Lock,
-  Rocket,
-  Send,
-  Shield,
-  ShieldCheck,
-  Sparkles,
-  Trophy,
-  Users,
-  Wallet,
-  Zap,
-} from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Navbar } from "@/components/navbar/navbar";
-import { PresaleWidget } from "@/components/presale/presale-widget";
-import { FloatingBuy } from "@/components/ui/floating-buy";
 import { MobileBar } from "@/components/ui/mobile-bar";
-import { SOCIAL_LINKS } from "@/lib/constants";
 import ScrollReveal from "@/components/ui/scroll-reveal";
+import { Footer } from "@/components/footer/footer";
+import { FaqAccordion } from "@/components/faq/faq-accordion";
+import { CountUpFlow } from "@/components/ui/flow";
+import { SOCIAL_LINKS } from "@/lib/constants";
+import { HeroVideoSlot } from "@/components/hero/hero-video-slot";
+import { HeroSwapPanel } from "@/components/hero/hero-swap-panel";
+import { MegaStoryScroll } from "@/components/story/mega-story-scroll";
+import { RoadmapTimeline } from "@/components/roadmap/roadmap-timeline";
+import { TokenomicsDonut } from "@/components/tokenomics/tokenomics-donut";
 
-/* ────────────────────── DATA ────────────────────── */
-
-const features = [
-  { icon: Gamepad2, title: "Play to Earn", desc: "An arcade runner built on-chain. Play, compete, and earn real $PEPER tokens." },
-  { icon: Trophy, title: "Leaderboard Rewards", desc: "Top runners unlock exclusive airdrops, NFTs, and bonus token allocations." },
-  { icon: ShieldCheck, title: "Audited & Secure", desc: "Smart contracts audited by SolidProof. LP locked, ownership renounced." },
-  { icon: Users, title: "Community First", desc: "25,000+ runners strong. Telegram raids, referral loops, holder rewards." },
+const trackedOn = [
+  { name: "CoinGecko", logo: "/images/tracker-logos/coingecko.png", href: "https://www.coingecko.com" },
+  { name: "CoinMarketCap", logo: "/images/tracker-logos/coinmarketcap.png", href: "https://coinmarketcap.com" },
 ];
 
 const tokenomics = [
-  { name: "Presale", pct: 40, color: "#4CAF50", icon: Rocket },
-  { name: "Ecosystem", pct: 20, color: "#7C3AED", icon: Sparkles },
-  { name: "Liquidity", pct: 15, color: "#00E5FF", icon: Lock },
-  { name: "Marketing", pct: 10, color: "#FF4081", icon: Send },
-  { name: "Team", pct: 10, color: "#FFD54F", icon: Users },
-  { name: "Airdrops", pct: 5, color: "#8B92A0", icon: Trophy },
+  { name: "Presale", pct: 40, color: "#22C55E", desc: "Public allocation for early runners" },
+  { name: "Ecosystem", pct: 20, color: "#A78BFA", desc: "Game rewards, quests and partnerships" },
+  { name: "Liquidity", pct: 15, color: "#38BDF8", desc: "Locked at launch for trading depth and price stability" },
+  { name: "Marketing", pct: 10, color: "#FBBF24", desc: "Creators, ads, listings and growth loops" },
+  { name: "Team", pct: 10, color: "#F472B6", desc: "Vested linearly over 12 months — no early unlock" },
+  { name: "Community", pct: 5, color: "#F0F0F5", desc: "Airdrops to active players, contests and meme campaigns" },
 ];
 
-const roadmap = [
-  { n: 1, title: "Launch", subtitle: "Foundation", items: ["Website live", "Presale open", "Socials live", "Community kickoff"], done: true },
-  { n: 2, title: "Grow", subtitle: "Expansion", items: ["Exchange listings", "Partnerships", "Influencer push", "Referral system"], active: true },
-  { n: 3, title: "Build", subtitle: "Product", items: ["Game beta launch", "NFT collection", "Staking rewards", "DAO voting"] },
-  { n: 4, title: "Moon", subtitle: "Domination", items: ["P2E multiplayer", "CEX listings", "Metaverse maps", "Global events"] },
+const trackerLogos = [
+  { name: "CoinGecko", logo: "/images/tracker-logos/coingecko.png", url: "https://www.coingecko.com" },
+  { name: "CoinMarketCap", logo: "/images/tracker-logos/coinmarketcap.png", url: "https://coinmarketcap.com" },
+  { name: "DEXTools", logo: "/images/tracker-logos/dextools.png", url: "https://www.dextools.io" },
+  { name: "DEXScreener", logo: "/images/tracker-logos/dexscreener.png", url: "https://dexscreener.com" },
+  { name: "ICOHolder", logo: "/images/tracker-logos/icoholder.png", url: "https://icoholder.com" },
+  { name: "CoinCodex", logo: "/images/tracker-logos/coincodex.png", url: "https://coincodex.com" },
+  { name: "CryptoTotem", logo: "/images/tracker-logos/cryptototem.png", url: "https://cryptototem.com" },
+  { name: "CoinCarp", logo: "/images/tracker-logos/coincarp.png", url: "https://www.coincarp.com" },
+  { name: "LiveCoinWatch", logo: "/images/tracker-logos/livecoinwatch.png", url: "https://www.livecoinwatch.com" },
+  { name: "TopICOList", logo: "/images/tracker-logos/topicolist.png", url: "https://topicolist.com" },
+  { name: "ICOBench", logo: "/images/tracker-logos/icobench.png", url: "https://icobench.com" },
+  { name: "CoinScope", logo: "/images/tracker-logos/coinscope.png", url: "https://www.coinscope.co" },
+  { name: "ICODrops", logo: "/images/tracker-logos/icodrops.png", url: "https://icodrops.com" },
+  { name: "ICOMarks", logo: "/images/tracker-logos/icomarks.png", url: "https://icomarks.com" },
+  { name: "CoinSniper", logo: "/images/tracker-logos/coinsniper.png", url: "https://coinsniper.net" },
 ];
 
-const steps = [
-  { icon: Wallet, title: "Connect Wallet", desc: "MetaMask, Trust Wallet, or any Web3 wallet. Multi-chain supported." },
-  { icon: Coins, title: "Choose Amount", desc: "Enter your USDT amount. Min $10. Early buyers get the cheapest price." },
-  { icon: Shield, title: "Confirm TX", desc: "Approve the transaction. Tokens are allocated instantly to your wallet." },
-  { icon: Gamepad2, title: "Start Running", desc: "Jump into the game, climb the leaderboard, and stack more $PEPER." },
+const htbCards = [
+  {
+    visual: "/images/generated/howto/connect-wallet.png",
+    title: "Connect wallet",
+    desc: "MetaMask, Phantom, Trust or WalletConnect.",
+  },
+  {
+    visual: "/images/generated/howto/favorite-coin.png",
+    title: "Invest with your favorite coin",
+    desc: "USDT, USDC, ETH, BNB or SOL — $PEPER locks to your address.",
+  },
+  {
+    visual: "/images/generated/howto/play-earn.png",
+    title: "Stake & earn when you play",
+    desc: "Every run stacks more $PEPER before listing.",
+  },
 ];
 
-/* ────────────────────── HELPERS ────────────────────── */
+const faqs = [
+  {
+    q: "What makes PepeRunner different from other meme coins?",
+    a: "The token is wrapped around a simple, replayable runner game loop. We sell a playable meme brand, not just a chart narrative — most presales launch with no product at all, while PepeRunner is built game-first.",
+  },
+  {
+    q: "Do players need a wallet to play?",
+    a: "No. Gameplay is free and wallet-optional. We recommend playing first, then connecting a wallet once you already care about your score, streak and in-game $PEPER balance.",
+  },
+  {
+    q: "Is there a mobile app?",
+    a: "Yes — PepeRunner ships as a native iOS and Android app. The game is free to download, wallet-optional and synced with your web account. The beta opens to presale holders first; store links are announced on Telegram and X the moment they go live.",
+  },
+  {
+    q: "When does the presale end and the token list?",
+    a: "The presale runs across three price stages; the countdown in the buy panel shows the next price increase. Public DEX listing follows once the presale hard cap is reached. Exact listing date is announced to the community first via Telegram and X.",
+  },
+  {
+    q: "Which wallets and chains are supported?",
+    a: "You can contribute on Ethereum, BNB Chain or Solana using popular wallets such as MetaMask, Trust Wallet, WalletConnect and Phantom. Pay with USDT, USDC or the chain's native coin.",
+  },
+  {
+    q: "What is the minimum purchase?",
+    a: "There is no hard minimum beyond covering network gas — quick-amount buttons start at $100. Earlier stages lock in a lower price, so the earlier you join the more $PEPER per dollar you receive.",
+  },
+  {
+    q: "Is the contract audited and is liquidity locked?",
+    a: "The smart contracts are being audited by SolidProof and Coinsult ahead of launch, and launch liquidity (15% of supply) is locked. Audit reports and the verified contract address are published before listing — never trust an address shared in DMs.",
+  },
+  {
+    q: "Is there a buy/sell tax?",
+    a: "No transaction tax on $PEPER. The presale price is the price — what you allocate is what you hold, attached to your wallet.",
+  },
+  {
+    q: "Where will PepeRunner be tracked?",
+    a: "The tracker board targets CoinGecko, CoinMarketCap, DEXTools, DEXScreener and 11 presale directories from the launch playbook. Statuses stay conservative and only flip to live once each submission is actually accepted.",
+  },
+];
 
-function SectionHeader({ badge, title, desc }: { badge: string; title: string; desc: string }) {
+function SectionHeader({ badge, title, desc }: { badge: string; title: string; desc?: string }) {
   return (
-    <div className="text-center mb-20">
-      <span className="inline-flex items-center gap-2 rounded-full bg-pepe/[0.08] px-4 py-1.5 text-xs font-bold tracking-wide uppercase text-pepe-light mb-5">
-        <span className="h-1.5 w-1.5 rounded-full bg-pepe animate-pulse" />
+    <div className="mx-auto mb-14 max-w-3xl text-center">
+      <span className="mb-4 block font-heading text-xs font-bold uppercase tracking-[0.22em] text-pepe">
         {badge}
       </span>
-      <h2 className="text-[#EAEDF2] text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.2] tracking-tight mb-4">
+      <h2 className="text-balance font-heading text-3xl font-bold leading-tight tracking-[-0.02em] text-[#F2F4F7] sm:text-[2.75rem]">
         {title}
       </h2>
-      <p className="text-[#8B92A0] text-lg max-w-2xl mx-auto leading-relaxed">{desc}</p>
+      {desc ? (
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#98A1B0] sm:text-lg">
+          {desc}
+        </p>
+      ) : null}
     </div>
   );
 }
-
-/* ────────────────────── PAGE ────────────────────── */
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="overflow-x-clip">
+        <section id="home" className="hero-v3">
+          <HeroVideoSlot>{null}</HeroVideoSlot>
 
-        {/* ═══ HERO ═══ */}
-        <section id="home" className="relative min-h-screen flex items-center pt-32 pb-20 px-4 overflow-hidden">
-          <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[700px] bg-[radial-gradient(ellipse_at_center,_rgba(76,175,80,0.1)_0%,_transparent_65%)] pointer-events-none" />
-          <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,_rgba(124,58,237,0.08)_0%,_transparent_65%)] pointer-events-none" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row items-center gap-16 max-w-7xl mx-auto w-full">
-            <div className="flex-1 text-center lg:text-left">
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 mb-8">
-                <span className="inline-flex items-center gap-2 rounded-full bg-pepe/[0.08] px-4 py-2 text-xs font-bold tracking-wide uppercase text-pepe-light">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pepe opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-pepe" />
-                  </span>
-                  Presale live
-                </span>
-                <span className="rounded-full bg-doge/[0.08] px-4 py-2 text-xs font-bold tracking-wide uppercase text-doge">
-                  Stage 1
-                </span>
-              </div>
-
-              <h1 className="mb-6 leading-[1.1]">
-                <span className="block font-display text-[clamp(3.5rem,10vw,8rem)] text-pepe neon-green">pepe</span>
-                <span className="block font-display text-[clamp(3.5rem,10vw,8rem)] text-cosmic neon-purple">runner</span>
+          <div className="hero-v3-inner">
+            <div className="hero-v3-copy">
+              <span className="hero-v3-eyebrow">
+                <span className="pp-pulse" aria-hidden="true" />
+                Presale live — stage 1 of 3
+              </span>
+              <h1>
+                The meme coin you actually <em>play</em>.
               </h1>
-
-              <p className="text-doge text-sm sm:text-base font-bold tracking-[0.3em] uppercase mb-6">
-                Run. Earn. Dominate.
+              <p>
+                PepeRunner pairs an endless-runner game with the $PEPER token. Play free on iOS,
+                Android and web — every run earns tokens before the DEX listing.
               </p>
-
-              <p className="text-[#8B92A0] text-lg max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
-                The ultimate play-to-earn meme coin. Run through Crypto City, collect rewards, climb the leaderboard, and stack <span className="font-mono font-semibold text-pepe">$PEPER</span> before the next price stage.
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-                <a href="#presale" className="btn-primary inline-flex items-center gap-2 text-sm">
-                  Buy $PEPER <ArrowRight className="h-4 w-4" />
-                </a>
-                <a href="#about" className="btn-outline text-sm">
-                  Explore Game
-                </a>
+              <div className="tracked-strip">
+                <span className="tracked-label">Tracked on</span>
+                <div className="tracked-logos">
+                  {trackedOn.map(({ name, logo, href }) => (
+                    <a key={name} className="tracked-item" href={href} target="_blank" rel="noopener noreferrer">
+                      <Image src={logo} alt="" width={26} height={26} /> {name}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="flex-1 flex justify-center lg:justify-end">
-              <PresaleWidget />
-            </div>
+            <HeroSwapPanel />
           </div>
         </section>
 
-        {/* ═══ FEATURES BAR ═══ */}
+
+        <MegaStoryScroll />
+
         <ScrollReveal>
-          <section className="py-20 px-4 bg-surface-low">
-            <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {features.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="card-glass p-6">
-                  <div className="w-11 h-11 rounded-2xl bg-pepe/[0.08] flex items-center justify-center text-pepe mb-5">
-                    <Icon className="h-5 w-5" />
+          <section id="tokenomics" className="relative overflow-hidden bg-surface-low px-4 py-28 sm:px-6">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_84%_20%,rgba(34,197,94,0.09),transparent_36%),radial-gradient(circle_at_12%_80%,rgba(139,92,246,0.1),transparent_36%)]" />
+            <div className="relative mx-auto max-w-7xl">
+              <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-10">
+                <div>
+                  <span className="mb-4 block font-heading text-xs font-bold uppercase tracking-[0.22em] text-pepe">
+                    Tokenomics
+                  </span>
+                  <h2 className="text-balance font-heading text-3xl font-bold leading-tight tracking-[-0.02em] text-[#F2F4F7] sm:text-[2.75rem]">
+                    Simple allocation, <span className="gradient-text-green">clear utility</span>.
+                  </h2>
+                  <div className="tok-supply mt-10">
+                    <CountUpFlow value={10_000_000_000} className="tok-supply-number" />
+                    <span>$PEPER total supply</span>
                   </div>
-                  <h3 className="text-[#EAEDF2] text-lg font-bold mb-2">{title}</h3>
-                  <p className="text-[#8B92A0] text-sm leading-relaxed">{desc}</p>
                 </div>
-              ))}
+
+                <div className="tok-visual">
+                  <div className="tok-coin-glow" aria-hidden="true" />
+                  <Image
+                    src="/images/generated/gear/peper-coin.png"
+                    alt="The $PEPER token — 3D coin"
+                    width={860}
+                    height={860}
+                    className="tok-coin"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-24">
+                <TokenomicsDonut allocations={tokenomics} />
+              </div>
             </div>
           </section>
         </ScrollReveal>
 
-        {/* ═══ ABOUT / GAME ═══ */}
         <ScrollReveal>
-          <section id="about" className="py-28 px-4">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeader badge="The Game" title="Run The Crypto World" desc="Three worlds, endless rewards, one legendary frog runner." />
+          <section id="listings" className="relative px-4 py-28 sm:px-6">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(34,197,94,0.08),transparent_34%),radial-gradient(circle_at_84%_14%,rgba(139,92,246,0.08),transparent_28%)]" />
+            <div className="relative mx-auto max-w-7xl">
+              <SectionHeader
+                badge="Tracker listings"
+                title="A visible launch board for every crypto tracker target."
+              />
 
-              <div className="grid gap-8 lg:grid-cols-2 lg:items-stretch">
-                <div className="card-surface overflow-hidden p-2">
-                  <Image src="/images/game-worlds.png" alt="PepeRunner game worlds" width={1024} height={1024} className="w-full h-full min-h-[400px] object-cover rounded-[20px]" />
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {[
-                    { name: "Crypto City", desc: "Neon-lit streets, holographic billboards, and Bitcoin rain. The ultimate cyberpunk playground." },
-                    { name: "Doge Desert", desc: "Golden dunes, Dogecoin monuments, and sand-surfing through meme paradise." },
-                    { name: "Moon Base", desc: "Low gravity, space stations, and cosmic rewards. The final frontier awaits." },
-                    { name: "Leaderboard", desc: "Compete globally. Top runners earn exclusive airdrops and bonus $PEPER." },
-                  ].map(({ name, desc }) => (
-                    <div key={name} className="card-glass flex flex-col p-6">
-                      <h3 className="text-[#EAEDF2] text-xl font-bold mb-3">{name}</h3>
-                      <p className="text-[#8B92A0] text-sm leading-relaxed flex-1">{desc}</p>
-                    </div>
+              <div className="logo-marquee" aria-label="Crypto tracker listing targets">
+                <div className="logo-marquee-track">
+                  {[...trackerLogos, ...trackerLogos].map((listing, i) => (
+                    <a
+                      key={`${listing.name}-${i}`}
+                      href={listing.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="logo-marquee-item"
+                      aria-hidden={i >= trackerLogos.length}
+                      tabIndex={i >= trackerLogos.length ? -1 : undefined}
+                    >
+                      <span className="logo-marquee-badge">
+                        <Image src={listing.logo} alt={listing.name} width={64} height={64} />
+                      </span>
+                      <span className="logo-marquee-name">{listing.name}</span>
+                    </a>
                   ))}
                 </div>
               </div>
@@ -179,206 +230,105 @@ export default function Home() {
           </section>
         </ScrollReveal>
 
-        {/* ═══ TOKENOMICS ═══ */}
-        <ScrollReveal>
-          <section id="tokenomics" className="py-28 px-4 bg-surface-low">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeader badge="Tokenomics" title="$PEPER Distribution" desc="10 billion tokens. Fair launch. Transparent allocation." />
+        <RoadmapTimeline />
 
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {tokenomics.map(({ name, pct, color, icon: Icon }) => (
-                  <div key={name} className="card-glass group p-6">
-                    <div className="flex items-center gap-3 mb-5">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${color}12` }}>
-                        <Icon className="h-5 w-5" style={{ color }} />
-                      </div>
-                      <div className="h-1 flex-1 rounded-full bg-white/[0.04] overflow-hidden">
-                        <div className="h-full rounded-full transition-all duration-700 group-hover:opacity-100 opacity-80" style={{ backgroundColor: color, width: `${pct}%` }} />
-                      </div>
+        <ScrollReveal>
+          <section id="how-to-buy" className="relative overflow-hidden bg-surface-low px-4 py-28 sm:px-6">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_14%_30%,rgba(34,197,94,0.07),transparent_34%),radial-gradient(circle_at_88%_74%,rgba(139,92,246,0.09),transparent_36%)]" />
+            <div className="relative mx-auto max-w-6xl">
+              <SectionHeader badge="How to buy" title="From wallet to runner." />
+
+              <div className="htb-cards">
+                {htbCards.map(({ visual, title, desc }) => (
+                  <div key={title} className="htb-card">
+                    <div className="htb-card-visual">
+                      <Image src={visual} alt="" width={1536} height={1024} />
                     </div>
-                    <div className="flex items-end justify-between">
-                      <h3 className="text-[#EAEDF2] text-lg font-bold">{name}</h3>
-                      <span className="font-mono text-2xl font-bold" style={{ color }}>{pct}%</span>
-                    </div>
+                    <h3>{title}</h3>
+                    <p>{desc}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="card-glass mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-6 p-6">
-                <span className="flex items-center gap-2 text-sm text-[#EAEDF2]"><ShieldCheck className="h-4 w-4 text-pepe" /> SolidProof Audited</span>
-                <span className="h-4 w-px bg-white/[0.06]" />
-                <span className="flex items-center gap-2 text-sm text-[#EAEDF2]"><Ban className="h-4 w-4 text-pink" /> No Mint Function</span>
-                <span className="h-4 w-px bg-white/[0.06]" />
-                <span className="flex items-center gap-2 text-sm text-[#EAEDF2]"><KeyRound className="h-4 w-4 text-cosmic" /> Ownership Renounced</span>
-              </div>
-            </div>
-          </section>
-        </ScrollReveal>
-
-        {/* ═══ STAKING ═══ */}
-        <ScrollReveal>
-          <section id="staking" className="py-28 px-4">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeader badge="Staking" title="Stake & Earn" desc="Lock your $PEPER, earn passive rewards. Up to 250% APY." />
-
-              <div className="grid gap-8 lg:grid-cols-2">
-                <div className="card-surface p-8">
-                  <div className="rounded-[20px] border border-white/[0.04] bg-pepe/[0.04] p-10 text-center mb-6">
-                    <p className="font-display text-7xl text-pepe neon-green sm:text-8xl">250%</p>
-                    <p className="mt-4 text-xl font-bold text-[#EAEDF2]">Annual Percentage Yield</p>
-                    <p className="mt-2 text-sm text-[#8B92A0]">Estimated rewards for early stakers</p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    {[
-                      [Coins, "$1.2M", "Total Staked"],
-                      [Lock, "0 $PEPER", "Your Stake"],
-                      [Trophy, "0 $PEPER", "Rewards"],
-                      [Clock, "30 Days", "Min Lock"],
-                    ].map(([Icon, val, label]) => {
-                      const I = Icon as typeof Coins;
-                      return (
-                        <div key={label as string} className="rounded-2xl border border-white/[0.04] bg-surface p-4 text-center">
-                          <I className="mx-auto h-5 w-5 text-cosmic mb-2" />
-                          <p className="font-mono text-base font-bold text-[#EAEDF2]">{val as string}</p>
-                          <p className="mt-1 text-xs text-[#8B92A0]">{label as string}</p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="card-surface p-8">
-                  <div className="grid grid-cols-2 gap-1 rounded-2xl border border-white/[0.04] bg-base p-1.5 mb-7">
-                    <button className="btn-primary rounded-xl py-3 text-sm">Stake</button>
-                    <button className="rounded-xl py-3 text-sm font-semibold text-[#8B92A0] transition-premium hover:text-[#EAEDF2]">Unstake</button>
-                  </div>
-
-                  <label className="block text-sm font-semibold text-[#8B92A0] mb-2">Amount</label>
-                  <div className="flex rounded-2xl border border-white/[0.04] bg-white/[0.02] p-4 transition-all focus-within:border-pepe/30">
-                    <input placeholder="0.00" className="min-w-0 flex-1 bg-transparent font-mono text-xl text-[#EAEDF2] outline-none placeholder:text-[#2A3040]" />
-                    <button className="rounded-xl bg-pepe/[0.08] px-4 py-1 text-xs font-bold text-pepe transition-premium hover:bg-pepe/[0.15]">MAX</button>
-                  </div>
-
-                  <div className="my-6 rounded-2xl border border-white/[0.04] bg-white/[0.015] divide-y divide-white/[0.03]">
-                    {[["Daily Rewards", "0 $PEPER"], ["Monthly Rewards", "0 $PEPER"], ["Yearly Rewards", "0 $PEPER"]].map(([a, b]) => (
-                      <div key={a} className="flex justify-between px-5 py-3">
-                        <span className="text-sm text-[#8B92A0]">{a}</span>
-                        <span className="font-mono text-sm font-bold text-pepe">{b}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <button className="btn-primary w-full flex items-center justify-center gap-2 rounded-2xl py-4 text-sm">
-                    <Zap className="h-5 w-5" /> Stake Now
-                  </button>
-                  <p className="mt-4 text-center text-xs text-[#8B92A0]">Connect your wallet to start staking</p>
+              <div className="buy-flow-cta">
+                <a href="#presale" className="pp-cta buy-flow-btn">
+                  Buy $PEPER now
+                </a>
+                <div className="buy-flow-pay">
+                  <span>Pay with</span>
+                  {["usdt", "usdc", "eth", "bnb", "sol"].map((token) => (
+                    <Image key={token} src={`/images/tokens/${token}.svg`} alt={token.toUpperCase()} width={26} height={26} />
+                  ))}
                 </div>
               </div>
             </div>
           </section>
         </ScrollReveal>
 
-        {/* ═══ ROADMAP ═══ */}
         <ScrollReveal>
-          <section id="roadmap" className="py-28 px-4 bg-surface-low">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeader badge="Roadmap" title="The Road to the Moon" desc="Clear milestones, transparent progress, community-driven execution." />
+          <section className="px-4 py-28 sm:px-6">
+            <div className="mx-auto max-w-5xl">
+              <SectionHeader badge="Questions" title="FAQ" />
+              <FaqAccordion items={faqs} />
 
-              <div className="relative grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <div className="hidden xl:block absolute top-[28px] left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-pepe/20 to-transparent" />
-
-                {roadmap.map((phase) => (
-                  <div key={phase.title} className="card-glass p-6">
-                    <div className="flex items-center gap-3 mb-5">
-                      <span className="w-10 h-10 rounded-full bg-gradient-to-br from-pepe to-cosmic flex items-center justify-center text-white text-sm font-bold shadow-[0_0_20px_rgba(76,175,80,0.25)] relative z-10">
-                        {phase.n}
-                      </span>
-                      {phase.active && (
-                        <span className="flex items-center gap-1.5 rounded-full bg-cosmic/[0.1] px-3 py-1 text-xs font-bold tracking-wide text-cosmic-light">
-                          <span className="h-1.5 w-1.5 rounded-full bg-cosmic-light animate-pulse" />
-                          Current
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="text-[#EAEDF2] text-2xl font-bold mb-1">{phase.title}</h3>
-                    <p className="text-xs font-bold tracking-wide uppercase text-[#8B92A0] mb-5">{phase.subtitle}</p>
-                    <ul className="space-y-2.5">
-                      {phase.items.map((item) => (
-                        <li key={item} className="flex items-center gap-2.5 text-sm text-[#8B92A0]">
-                          {phase.done ? <Check className="h-4 w-4 shrink-0 text-pepe" /> : <Circle className="h-3 w-3 shrink-0 text-[#2A3040]" />}
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+              <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.025] p-6 text-center sm:flex-row sm:justify-between sm:text-left">
+                <div>
+                  <h3 className="font-heading text-lg font-black text-white">Still have questions?</h3>
+                  <p className="mt-1 text-sm text-[#8B92A0]">Ask the team and the runner army directly on Telegram.</p>
+                </div>
+                <a
+                  href={SOCIAL_LINKS.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary inline-flex shrink-0 items-center gap-2 text-sm"
+                >
+                  Join Telegram <MessageCircle className="h-4 w-4" />
+                </a>
               </div>
             </div>
           </section>
         </ScrollReveal>
 
-        {/* ═══ HOW TO BUY ═══ */}
         <ScrollReveal>
-          <section id="how-to-buy" className="py-28 px-4">
-            <div className="max-w-6xl mx-auto">
-              <SectionHeader badge="How to Buy" title="4 Simple Steps" desc="From wallet to runner in under 2 minutes." />
-
-              <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div className="hidden lg:block absolute top-[48px] left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-pepe/20 to-transparent" />
-
-                {steps.map(({ icon: Icon, title, desc }, i) => (
-                  <div key={title} className="relative flex flex-col items-center text-center group">
-                    <span className="w-10 h-10 rounded-full bg-gradient-to-br from-pepe to-cosmic flex items-center justify-center text-white text-sm font-bold shadow-[0_0_20px_rgba(76,175,80,0.3)] mb-6 relative z-10">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-
-                    <div className="relative mb-6">
-                      <div className="absolute inset-0 bg-[radial-gradient(circle,_rgba(76,175,80,0.06)_0%,_transparent_70%)] scale-150 pointer-events-none" />
-                      <Icon className="relative z-10 h-12 w-12 text-pepe group-hover:scale-110 transition-transform duration-500" />
-                    </div>
-
-                    <h3 className="text-[#EAEDF2] text-lg font-bold mb-3">{title}</h3>
-                    <p className="text-[#8B92A0] text-sm leading-relaxed max-w-[260px]">{desc}</p>
-                  </div>
-                ))}
+          <section id="community" className="community-hero relative overflow-hidden bg-surface-low px-4 py-36 sm:px-6 sm:py-44">
+            <video
+              className="community-video"
+              src="/videos/community-army.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+            />
+            <div className="community-scrim" aria-hidden="true" />
+            <div className="relative z-10 mx-auto max-w-5xl text-center">
+              <div className="mx-auto mb-9 flex h-32 w-32 items-center justify-center rounded-[32px] shadow-[0_0_80px_rgba(74,222,128,0.35)]">
+                <Image src="/images/generated/app/app-icon.png" alt="" width={128} height={128} className="h-32 w-32 rounded-[32px] object-cover" />
+              </div>
+              <h2 className="font-heading text-4xl font-black tracking-normal text-white sm:text-6xl">
+                <CountUpFlow value={25000} suffix="+" /> runners. One runner army.
+              </h2>
+              <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#8B92A0]">
+                Community is part of the product: Discord progression, Telegram group challenges, score flexes, weekly raids and meme submissions that keep the loop moving.
+              </p>
+              <div className="mt-10 flex flex-wrap justify-center gap-4">
+                <a href={SOCIAL_LINKS.telegram} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2 text-sm">
+                  Join Telegram <MessageCircle className="h-4 w-4" />
+                </a>
+                <a href={SOCIAL_LINKS.twitter} target="_blank" rel="noopener noreferrer" className="btn-outline inline-flex items-center gap-2 text-sm">
+                  Follow on X
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zM17.083 19.77h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
               </div>
             </div>
           </section>
         </ScrollReveal>
-
-        {/* ═══ COMMUNITY ═══ */}
-        <ScrollReveal>
-          <section id="community" className="py-28 px-4 bg-surface-low">
-            <div className="max-w-6xl mx-auto text-center">
-              <SectionHeader badge="Community" title="Join The Movement" desc="The strongest meme army in crypto. Are you in?" />
-
-              <div className="relative mb-14">
-                <div className="absolute inset-0 w-[400px] h-[200px] mx-auto bg-[radial-gradient(ellipse_at_center,_rgba(255,213,79,0.08)_0%,_transparent_65%)] pointer-events-none animate-glow-pulse" />
-                <p className="font-display text-7xl text-doge neon-gold sm:text-8xl relative z-10">25,000+</p>
-                <p className="mt-4 text-lg font-semibold text-[#8B92A0] relative z-10">Runners and counting</p>
-              </div>
-
-              <div className="grid max-w-4xl mx-auto gap-6 sm:grid-cols-3">
-                {[
-                  { name: "Telegram", href: SOCIAL_LINKS.telegram, count: "15,000+", desc: "Active members" },
-                  { name: "Twitter / X", href: SOCIAL_LINKS.twitter, count: "8,000+", desc: "Followers" },
-                  { name: "Discord", href: SOCIAL_LINKS.discord, count: "2,000+", desc: "Community" },
-                ].map(({ name, href, count, desc }) => (
-                  <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="card-glass block p-8 text-center">
-                    <Send className="mx-auto h-6 w-6 text-pepe mb-4" />
-                    <p className="font-mono text-3xl font-bold text-[#EAEDF2]">{count}</p>
-                    <p className="mt-1 text-sm font-semibold text-[#8B92A0]">{name}</p>
-                    <p className="text-xs text-[#8B92A0]">{desc}</p>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </section>
-        </ScrollReveal>
-
       </main>
-      <FloatingBuy />
       <MobileBar />
+      <Footer />
     </>
   );
 }

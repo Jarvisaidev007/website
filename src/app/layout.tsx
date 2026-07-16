@@ -3,9 +3,10 @@ import { Web3Provider } from "@/components/providers/web3-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PepeRunner | Run. Earn. Dominate. - $PEPER Presale",
+  metadataBase: new URL("https://peperunner.com"),
+  title: "PepeRunner | Playable $PEPER Presale",
   description:
-    "The ultimate play-to-earn meme coin. Run through Crypto City, collect Dogecoins, compete on the leaderboard, and earn $PEPER tokens. Join the presale now!",
+    "A gameplay-first crypto presale. Run through neon worlds, collect $PEPER, climb the leaderboard, and join the playable meme coin presale.",
   keywords: [
     "PepeRunner",
     "PEPER",
@@ -19,16 +20,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "PepeRunner | $PEPER Presale Live",
     description:
-      "The first playable meme coin presale. Run. Earn. Dominate.",
+      "The playable meme coin presale with real gameplay previews.",
     type: "website",
-    images: ["/images/hero-banner.png"],
+    images: ["/images/generated/hero-live-gameplay.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "PepeRunner | $PEPER Presale Live",
     description:
-      "The first playable meme coin presale. Run. Earn. Dominate.",
-    images: ["/images/hero-banner.png"],
+      "The playable meme coin presale with real gameplay previews.",
+    images: ["/images/generated/hero-live-gameplay.png"],
   },
 };
 

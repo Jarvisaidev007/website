@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# local agent artifacts
+/.agent/
+
 # next.js
 /.next/
 /out/

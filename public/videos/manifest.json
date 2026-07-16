@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "crypto-city-gameplay",
+    "path": "site/public/videos/crypto-city-gameplay.mp4",
+    "url": "https://v3b.fal.media/files/b/0a9d7fcd/Pw-cRJIo2NCEn2LhHfuHg_video.mp4",
+    "seed": 22001
+  },
+  {
+    "slug": "doge-desert-gameplay",
+    "path": "site/public/videos/doge-desert-gameplay.mp4",
+    "url": "https://v3b.fal.media/files/b/0a9d7fda/1R-6Sf1aAbWDXzk19u_C2_video.mp4",
+    "seed": 22002
+  },
+  {
+    "slug": "moonbase-gameplay",
+    "path": "site/public/videos/moonbase-gameplay.mp4",
+    "url": "https://v3b.fal.media/files/b/0a9d8001/u1jU-Cxkpc_3G-6M7z3CP_video.mp4",
+    "seed": 22003
+  }
+]
